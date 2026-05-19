@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/book-detail/book-detail.css"],
+  "sourcesContent": [".detail-actions {\n  margin-bottom: 16px;\n}\n\n.detail-card {\n  display: grid;\n  grid-template-columns: minmax(220px, 320px) 1fr;\n  max-width: 820px;\n  overflow: hidden;\n  background: #fff;\n}\n\n.detail-cover {\n  display: grid;\n  place-items: center;\n  min-height: 420px;\n  padding: 16px;\n  background: #f5f5f5;\n  text-align: center;\n  font-weight: 600;\n}\n\n.detail-cover img {\n  width: 100%;\n  max-height: 460px;\n  object-fit: contain;\n}\n\n.detail-info {\n  padding: 12px 8px 18px;\n}\n\nmat-card-title {\n  font-size: 28px;\n  line-height: 1.2;\n}\n\nmat-card-content {\n  display: grid;\n  gap: 8px;\n  padding-top: 12px;\n}\n\nmat-card-content p {\n  margin: 0;\n}\n\n.not-found-book {\n  margin-top: 16px;\n}\n\n@media (max-width: 720px) {\n  .detail-card {\n    grid-template-columns: 1fr;\n  }\n\n  .detail-cover {\n    min-height: auto;\n  }\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,iBAAe;AACjB;AAEA,CAAC;AACC,WAAS;AACT,yBAAuB,OAAO,KAAK,EAAE,OAAO;AAC5C,aAAW;AACX,YAAU;AACV,cAAY;AACd;AAEA,CAAC;AACC,WAAS;AACT,eAAa;AACb,cAAY;AACZ,WAAS;AACT,cAAY;AACZ,cAAY;AACZ,eAAa;AACf;AAEA,CAVC,aAUa;AACZ,SAAO;AACP,cAAY;AACZ,cAAY;AACd;AAEA,CAAC;AACC,WAAS,KAAK,IAAI;AACpB;AAEA;AACE,aAAW;AACX,eAAa;AACf;AAEA;AACE,WAAS;AACT,OAAK;AACL,eAAa;AACf;AAEA,iBAAiB;AACf,UAAQ;AACV;AAEA,CAAC;AACC,cAAY;AACd;AAEA,QAAO,WAAY;AACjB,GAhDD;AAiDG,2BAAuB;AACzB;AAEA,GA5CD;AA6CG,gBAAY;AACd;AACF;",
+  "names": []
+}

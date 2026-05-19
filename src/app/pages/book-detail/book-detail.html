@@ -1,0 +1,53 @@
+@if (book$ | async; as book) {
+  <div class="detail-actions">
+    <button mat-button type="button" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Retour
+    </button>
+    <span class="action-spacer"></span>
+    <button mat-stroked-button type="button" (click)="openEditDialog(book)">
+      <mat-icon>edit</mat-icon>
+      Modifier
+    </button>
+    <button mat-stroked-button type="button" class="danger" (click)="deleteBook(book)">
+      <mat-icon>delete</mat-icon>
+      Supprimer
+    </button>
+  </div>
+
+  <mat-card class="detail-card" appearance="outlined">
+    <div class="detail-cover">
+      @if (book.cover && !imageFailed) {
+        <img [src]="book.cover" [alt]="book.titre" (error)="imageFailed = true" />
+      } @else {
+        <span>{{ book.titre }}</span>
+      }
+    </div>
+
+    <div class="detail-info">
+      <mat-card-header>
+        <mat-card-title>{{ book.titre }}</mat-card-title>
+        <mat-card-subtitle>{{ book.auteur }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p><strong>Categorie</strong><span>{{ book.categorie }}</span></p>
+        <p><strong>Annee</strong><span>{{ book.annee }}</span></p>
+        <p>
+          <strong>Etat</strong>
+          <span [class.available]="book.disponible" [class.borrowed]="!book.disponible">
+            {{ book.disponible ? 'Disponible' : 'Emprunte' }}
+          </span>
+        </p>
+        <app-rating [rating]="book.rating ?? 0" (ratingChange)="updateRating(book, $event)" />
+      </mat-card-content>
+    </div>
+  </mat-card>
+} @else {
+  <mat-card class="not-found-book">
+    <mat-card-content>Livre introuvable</mat-card-content>
+    <mat-card-actions>
+      <button mat-button routerLink="/books">Retour aux livres</button>
+    </mat-card-actions>
+  </mat-card>
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/app.css"],
+  "sourcesContent": [".brand {\n  margin-right: 24px;\n  font-weight: 600;\n}\n\n.spacer {\n  flex: 1 1 auto;\n}\n\n.counter {\n  margin-right: 16px;\n  font-size: 14px;\n}\n\n.active-link {\n  background: rgba(255, 255, 255, 0.16);\n}\n\n.content {\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 28px 24px 40px;\n}\n\n.breadcrumb {\n  margin-bottom: 16px;\n  font-size: 14px;\n}\n\n.breadcrumb a {\n  color: inherit;\n}\n\n@media (max-width: 720px) {\n  mat-toolbar {\n    height: auto;\n    flex-wrap: wrap;\n    gap: 8px;\n    padding-block: 8px;\n  }\n\n  .spacer {\n    display: none;\n  }\n\n  .counter {\n    margin-right: 0;\n  }\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,gBAAc;AACd,eAAa;AACf;AAEA,CAAC;AACC,QAAM,EAAE,EAAE;AACZ;AAEA,CAAC;AACC,gBAAc;AACd,aAAW;AACb;AAEA,CAAC;AACC,cAAY,KAAK,GAAG,EAAE,GAAG,EAAE,GAAG,EAAE;AAClC;AAEA,CAAC;AACC,aAAW;AACX,UAAQ,EAAE;AACV,WAAS,KAAK,KAAK;AACrB;AAEA,CAAC;AACC,iBAAe;AACf,aAAW;AACb;AAEA,CALC,WAKW;AACV,SAAO;AACT;AAEA,QAAO,WAAY;AACjB;AACE,YAAQ;AACR,eAAW;AACX,SAAK;AACL,mBAAe;AACjB;AAEA,GApCD;AAqCG,aAAS;AACX;AAEA,GApCD;AAqCG,kBAAc;AAChB;AACF;",
+  "names": []
+}

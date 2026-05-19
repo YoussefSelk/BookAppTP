@@ -1,0 +1,147 @@
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.list-header h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.total {
+  border: 1px solid #d7d7d7;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.search-field {
+  flex: 1 1 260px;
+}
+
+.sort-field {
+  flex: 0 1 180px;
+}
+
+.filter-bar button {
+  height: 40px;
+}
+
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.shelf {
+  padding: 14px;
+  background: #fff;
+}
+
+.book-grid {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: 220px;
+  border-radius: 8px;
+}
+
+.book-grid.cdk-drop-list-dragging {
+  background: #f7f9fc;
+  outline: 1px dashed #b8c7dc;
+  outline-offset: 6px;
+}
+
+.cdk-drag {
+  cursor: grab;
+}
+
+.cdk-drag:active {
+  cursor: grabbing;
+}
+
+.cdk-drag-preview {
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.cdk-drag-placeholder {
+  min-height: 180px;
+  border: 1px dashed #9aa8b6;
+  border-radius: 8px;
+  opacity: 0.35;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 32px;
+  border: 1px dashed #c9d3df;
+  border-radius: 8px;
+  background: #fff;
+  color: #405064;
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  width: 40px;
+  height: 40px;
+  color: #62748a;
+  font-size: 40px;
+}
+
+.empty-state p,
+.empty-shelf {
+  margin: 0;
+}
+
+.empty-shelf {
+  padding: 18px 12px;
+  border: 1px dashed #d6dde6;
+  border-radius: 8px;
+  color: #667085;
+  text-align: center;
+}
+
+.shelf h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+@media (max-width: 640px) {
+  .list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-field,
+  .sort-field {
+    flex-basis: auto;
+    width: 100%;
+  }
+}

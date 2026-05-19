@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/components/book-item/book-item.css"],
+  "sourcesContent": [".book-card {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  overflow: hidden;\n}\n\n.cover {\n  display: grid;\n  place-items: center;\n  aspect-ratio: 2 / 3;\n  overflow: hidden;\n  padding: 12px;\n  background: #f4f4f4;\n  color: #555;\n  text-align: center;\n  font-weight: 600;\n}\n\n.cover img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\nmat-card-actions {\n  padding: 4px 8px 8px;\n}\n\n:host {\n  display: block;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,WAAS;AACT,kBAAgB;AAChB,UAAQ;AACR,YAAU;AACZ;AAEA,CAAC;AACC,WAAS;AACT,eAAa;AACb,gBAAc,EAAE,EAAE;AAClB,YAAU;AACV,WAAS;AACT,cAAY;AACZ,SAAO;AACP,cAAY;AACZ,eAAa;AACf;AAEA,CAZC,MAYM;AACL,SAAO;AACP,UAAQ;AACR,cAAY;AACd;AAEA;AACE,WAAS,IAAI,IAAI;AACnB;AAEA;AACE,WAAS;AACX;",
+  "names": []
+}

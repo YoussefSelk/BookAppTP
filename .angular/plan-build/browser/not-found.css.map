@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/not-found/not-found.css"],
+  "sourcesContent": ["mat-card {\n  max-width: 420px;\n}\n"],
+  "mappings": ";AAAA;AACE,aAAW;AACb;",
+  "names": []
+}

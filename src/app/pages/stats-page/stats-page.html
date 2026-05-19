@@ -1,0 +1,49 @@
+<section class="stats-header">
+  <h1>Statistiques</h1>
+</section>
+
+@if (stats$ | async; as stats) {
+  <div class="stats">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ stats.total }}</mat-card-title>
+        <mat-card-subtitle>Livres au total</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ stats.available }}</mat-card-title>
+        <mat-card-subtitle>Livres disponibles</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ stats.borrowed }}</mat-card-title>
+        <mat-card-subtitle>Livres empruntes</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ stats.averageRating }}</mat-card-title>
+        <mat-card-subtitle>Note moyenne</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+  </div>
+
+  <mat-card class="category-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Repartition par categorie</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @for (item of stats.categories; track item.category) {
+        <div class="category-row">
+          <span>{{ item.category }}</span>
+          <strong>{{ item.count }}</strong>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/stats-page/stats-page.css"],
+  "sourcesContent": [".stats-header h1 {\n  margin: 0 0 16px;\n  font-size: 32px;\n}\n\n.stats {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}\n\nmat-card {\n  background: #fff;\n}\n\nmat-card-title {\n  font-size: 36px;\n}\n"],
+  "mappings": ";AAAA,CAAC,aAAa;AACZ,UAAQ,EAAE,EAAE;AACZ,aAAW;AACb;AAEA,CAAC;AACC,WAAS;AACT,yBAAuB,OAAO,QAAQ,EAAE,OAAO,KAAK,EAAE;AACtD,OAAK;AACP;AAEA;AACE,cAAY;AACd;AAEA;AACE,aAAW;AACb;",
+  "names": []
+}

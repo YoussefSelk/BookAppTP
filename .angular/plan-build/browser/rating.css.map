@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/components/rating/rating.css"],
+  "sourcesContent": [".rating {\n  display: flex;\n  gap: 2px;\n}\n\n.rating mat-icon {\n  color: #f6a600;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,WAAS;AACT,OAAK;AACP;AAEA,CALC,OAKO;AACN,SAAO;AACT;",
+  "names": []
+}

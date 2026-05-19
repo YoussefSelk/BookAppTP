@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/components/book-form/book-form.css"],
+  "sourcesContent": [".book-form {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 14px;\n  min-width: min(520px, 80vw);\n}\n\n.book-form mat-form-field:first-child,\n.book-form mat-form-field:nth-child(5),\n.book-form mat-checkbox {\n  grid-column: 1 / -1;\n}\n\n@media (max-width: 640px) {\n  .book-form {\n    grid-template-columns: 1fr;\n    min-width: 0;\n  }\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,WAAS;AACT,yBAAuB,OAAO,CAAC,EAAE,OAAO,CAAC,EAAE;AAC3C,OAAK;AACL,aAAW,IAAI,KAAK,EAAE;AACxB;AAEA,CAPC,UAOU,cAAc;AACzB,CARC,UAQU,cAAc;AACzB,CATC,UASU;AACT,eAAa,EAAE,EAAE;AACnB;AAEA,QAAO,WAAY;AACjB,GAdD;AAeG,2BAAuB;AACvB,eAAW;AACb;AACF;",
+  "names": []
+}

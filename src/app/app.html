@@ -1,0 +1,23 @@
+<mat-toolbar color="primary" class="topbar">
+  <a class="brand" routerLink="/books" aria-label="Accueil Bibliotheque">Bibliotheque</a>
+
+  <nav class="main-nav" aria-label="Navigation principale">
+    <a mat-button routerLink="/books" routerLinkActive="active-link">Livres</a>
+    <a mat-button routerLink="/stats" routerLinkActive="active-link">Statistiques</a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  @if (books$ | async; as books) {
+    <span class="counter">{{ books.length }} livre(s)</span>
+  }
+
+  <button mat-flat-button type="button" class="add-button" (click)="openAddDialog()">
+    <mat-icon>add</mat-icon>
+    <span>Ajouter</span>
+  </button>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>

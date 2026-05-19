@@ -1,0 +1,38 @@
+<mat-card class="book-card">
+  <div class="cover">
+    @if (book.cover && !imageFailed) {
+      <img [src]="book.cover" [alt]="book.titre" (error)="imageFailed = true" />
+    } @else {
+      <span>{{ book.titre }}</span>
+    }
+  </div>
+
+  <mat-card-content>
+    <h3>{{ book.titre }}</h3>
+    <p>{{ book.auteur }}</p>
+    <div class="meta">
+      <span>{{ book.annee }}</span>
+      <span>{{ book.categorie }}</span>
+      <span [class.available]="book.disponible" [class.borrowed]="!book.disponible">
+        {{ book.disponible ? 'Disponible' : 'Emprunte' }}
+      </span>
+    </div>
+    <div class="rating" [attr.aria-label]="'Note ' + (book.rating ?? 0) + ' sur 5'">
+      @for (star of [1, 2, 3, 4, 5]; track star) {
+        <mat-icon>{{ star <= (book.rating ?? 0) ? 'star' : 'star_border' }}</mat-icon>
+      }
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-icon-button [routerLink]="['/books', book.id]" aria-label="Voir le detail">
+      <mat-icon>visibility</mat-icon>
+    </button>
+    <button mat-icon-button type="button" (click)="editBook.emit(book)" aria-label="Modifier">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button mat-icon-button type="button" (click)="deleteBook.emit(book.id)" aria-label="Supprimer">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,19 @@
+.book-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: min(520px, 80vw);
+}
+
+.book-form mat-form-field:first-child,
+.book-form mat-form-field:nth-child(5),
+.book-form mat-checkbox {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .book-form {
+    grid-template-columns: 1fr;
+    min-width: 0;
+  }
+}

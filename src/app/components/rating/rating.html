@@ -1,0 +1,7 @@
+<div class="rating">
+  @for (star of stars; track star) {
+    <button mat-icon-button type="button" (click)="setRating(star)" [attr.aria-label]="'Note ' + star">
+      <mat-icon>{{ star <= rating ? 'star' : 'star_border' }}</mat-icon>
+    </button>
+  }
+</div>

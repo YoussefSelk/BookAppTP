@@ -1,0 +1,66 @@
+<h2 mat-dialog-title>{{ data ? 'Modifier livre' : 'Ajouter livre' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content class="book-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Titre</mat-label>
+      <input matInput formControlName="titre" />
+      @if (form.controls.titre.hasError('required')) {
+        <mat-error>Le titre est obligatoire</mat-error>
+      } @else if (form.controls.titre.hasError('maxlength')) {
+        <mat-error>Le titre est trop long</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Auteur</mat-label>
+      <input matInput formControlName="auteur" />
+      @if (form.controls.auteur.hasError('required')) {
+        <mat-error>L'auteur est obligatoire</mat-error>
+      } @else if (form.controls.auteur.hasError('maxlength')) {
+        <mat-error>Le nom est trop long</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Categorie</mat-label>
+      <mat-select formControlName="categorie">
+        @for (category of categories; track category) {
+          <mat-option [value]="category">{{ category }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Annee</mat-label>
+      <input matInput type="number" min="1" [max]="currentYear + 1" formControlName="annee" />
+      @if (form.controls.annee.invalid) {
+        <mat-error>Entrez une annee valide</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>URL couverture</mat-label>
+      <input matInput formControlName="cover" />
+      @if (form.controls.cover.hasError('maxlength')) {
+        <mat-error>L'URL est trop longue</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Note</mat-label>
+      <input matInput type="number" min="0" max="5" formControlName="rating" />
+      <mat-hint>De 0 a 5</mat-hint>
+      @if (form.controls.rating.invalid) {
+        <mat-error>La note doit etre entre 0 et 5</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-checkbox formControlName="disponible">Disponible</mat-checkbox>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Annuler</button>
+    <button mat-flat-button type="submit">{{ data ? 'Modifier' : 'Ajouter' }}</button>
+  </mat-dialog-actions>
+</form>

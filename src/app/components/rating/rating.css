@@ -1,0 +1,8 @@
+.rating {
+  display: flex;
+  gap: 2px;
+}
+
+.rating mat-icon {
+  color: #f6a600;
+}

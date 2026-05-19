@@ -1,0 +1,36 @@
+.stats-header h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+mat-card {
+  background: #fff;
+}
+
+mat-card-title {
+  font-size: 36px;
+}
+
+.category-card mat-card-title {
+  font-size: 22px;
+}
+
+.category-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.category-row:last-child {
+  border-bottom: 0;
+}

@@ -1,0 +1,84 @@
+<section class="list-header">
+  <h1>Livres</h1>
+  @if (view$ | async; as view) {
+    <span class="total">{{ view.resultCount }} / {{ view.total }} livre(s)</span>
+  }
+</section>
+
+@if (view$ | async; as view) {
+  <div class="filter-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Recherche</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        type="search"
+        [value]="searchSubject.value"
+        (keyup)="updateSearch($any($event.target).value)"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="sort-field">
+      <mat-label>Trier par</mat-label>
+      <mat-select [value]="sortSubject.value" (selectionChange)="updateSort($event.value)">
+        @for (field of sortFields; track field.value) {
+          <mat-option [value]="field.value">{{ field.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-slide-toggle
+      [checked]="availableOnlySubject.value"
+      (change)="updateAvailableOnly($event.checked)"
+    >
+      Livres disponibles
+    </mat-slide-toggle>
+
+    <button mat-stroked-button type="button" (click)="resetSearchAndSort()">
+      <mat-icon>restart_alt</mat-icon>
+      Reinitialiser
+    </button>
+  </div>
+
+  @if (view.total > 0) {
+    <div class="shelves" cdkDropListGroup>
+      @for (category of categories; track category) {
+        <mat-card class="shelf" appearance="outlined">
+          <h2>{{ category }}</h2>
+          <div
+            class="book-grid"
+            cdkDropList
+            [cdkDropListData]="category"
+            [cdkDropListSortingDisabled]="true"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (book of getBooksByCategory(view.books, category); track book.id) {
+              <div cdkDrag [cdkDragData]="book">
+                <app-book-item
+                  [book]="book"
+                  (deleteBook)="deleteBook($event)"
+                  (editBook)="openEditDialog($event)"
+                />
+              </div>
+            } @empty {
+              <p class="empty-shelf">Aucun livre</p>
+            }
+          </div>
+        </mat-card>
+      }
+    </div>
+
+    @if (view.resultCount === 0) {
+      <div class="empty-state">
+        <mat-icon>search_off</mat-icon>
+        <p>Aucun livre ne correspond a vos filtres.</p>
+        <button mat-stroked-button type="button" (click)="resetSearchAndSort()">Voir tous les livres</button>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      <mat-icon>library_books</mat-icon>
+      <p>Aucun livre dans la bibliotheque.</p>
+    </div>
+  }
+}
